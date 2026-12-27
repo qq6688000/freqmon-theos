@@ -14,10 +14,10 @@ static void CLOG(const char *fmt, ...) {
     if (home) {
         char p[1024]; snprintf(p, sizeof(p), "%s/Documents/fgcq_float.log", home);
         FILE *f = fopen(p, "a");
-        if (f) { fprintf(f, "[%02d:%02d:%02d] %s\n", tv.tv_sec%3600/60, tv.tv_sec%60, tv.tv_sec%60, buf); fclose(f); }
+        if (f) { fprintf(f, "[%02ld:%02ld:%02ld] %s\n", tv.tv_sec%3600/60, tv.tv_sec%60, tv.tv_sec%60, buf); fclose(f); }
     }
     FILE *t = fopen("/tmp/fgcq_float.log", "a");
-    if (t) { fprintf(t, "[%02d:%02d:%02d] %s\n", tv.tv_sec%3600/60, tv.tv_sec%60, tv.tv_sec%60, buf); fclose(t); }
+    if (t) { fprintf(t, "[%02ld:%02ld:%02ld] %s\n", tv.tv_sec%3600/60, tv.tv_sec%60, tv.tv_sec%60, buf); fclose(t); }
     (void)tm;
 }
 
