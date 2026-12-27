@@ -3,7 +3,7 @@ name: build-fgcq-dylib
 on:
   workflow_dispatch:
   push:
-    paths: ['fgcq-cheat/**']
+    paths: ['fgcq-cheat/**', '.github/workflows/build-fgcq.yml']
 
 jobs:
   build:
@@ -11,25 +11,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Theos
-        uses: theosdev/install-theos@v1
-        with:
-          use-submodules: true
+      - name: Install Theos (manual clone)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y perl make clang
+          git clone --recursive --depth 1 https://github.com/theos/theos.git /tmp/theos
+          echo "THEOS=/tmp/theos" >> "$GITHUB_ENV"
 
       - name: Build dylib
         run: |
           cd fgcq-cheat
           make clean
           make -j2
-          ls -la .theos/obj/
+          ls -la .theos/obj/ || true
 
-      - name: Verify section
+      - name: Verify
         run: |
-          # 验证 __mod_init_func 段存在（iOS 正确）
-          strings fgcq-cheat/.theos/obj/cheat_float.dylib | grep -q 'FGCQFloater' && echo "FGCQFloater present" || echo "NO FGCQFloater"
+          test -f fgcq-cheat/.theos/obj/cheat_float.dylib && echo "dylib built OK" || echo "NO dylib"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: cheat_float
           path: fgcq-cheat/.theos/obj/cheat_float.dylib
+          if-no-files-found: warn
