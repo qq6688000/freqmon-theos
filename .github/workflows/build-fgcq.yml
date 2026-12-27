@@ -20,7 +20,8 @@ jobs:
 
       - name: Install iOS SDKs
         run: |
-          $THEOS/bin/install-sdks
+          git clone --depth 1 https://github.com/theos/sdks.git /tmp/theos/sdks
+          ls -la /tmp/theos/sdks/ | head
 
       - name: Build dylib
         run: |
