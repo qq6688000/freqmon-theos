@@ -8,5 +8,6 @@ LIBRARY_NAME = cheat_float
 cheat_float_FILES = cheat_float.m
 cheat_float_FRAMEWORKS = UIKit Foundation CoreGraphics QuartzCore
 cheat_float_INSTALL_PATH = /usr/lib
+cheat_float_CFLAGS = -Wno-deprecated-declarations
 
 include $(THEOS_MAKE_PATH)/library.mk
