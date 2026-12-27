@@ -20,6 +20,7 @@ jobs:
 
       - name: Install iOS SDKs
         run: |
+          rm -rf /tmp/theos/sdks
           git clone --depth 1 https://github.com/theos/sdks.git /tmp/theos/sdks
           ls -la /tmp/theos/sdks/ | head
 
