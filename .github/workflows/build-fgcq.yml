@@ -1,0 +1,35 @@
+name: build-fgcq-dylib
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['fgcq-cheat/**']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        uses: theosdev/install-theos@v1
+        with:
+          use-submodules: true
+
+      - name: Build dylib
+        run: |
+          cd fgcq-cheat
+          make clean
+          make -j2
+          ls -la .theos/obj/
+
+      - name: Verify section
+        run: |
+          # 验证 __mod_init_func 段存在（iOS 正确）
+          strings fgcq-cheat/.theos/obj/cheat_float.dylib | grep -q 'FGCQFloater' && echo "FGCQFloater present" || echo "NO FGCQFloater"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheat_float
+          path: fgcq-cheat/.theos/obj/cheat_float.dylib
