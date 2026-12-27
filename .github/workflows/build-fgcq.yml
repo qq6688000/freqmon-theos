@@ -18,10 +18,18 @@ jobs:
           git clone --recursive --depth 1 https://github.com/theos/theos.git /tmp/theos
           echo "THEOS=/tmp/theos" >> "$GITHUB_ENV"
 
+      - name: Cache toolchain
+        uses: actions/cache@v4
+        with:
+          path: /tmp/theos/toolchain
+          key: theos-ios-toolchain-x86_64-v1
+
       - name: Install Linux iOS toolchain
         run: |
           mkdir -p /tmp/theos/toolchain
-          curl -sL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJvf - -C /tmp/theos/toolchain/
+          if [ ! -x /tmp/theos/toolchain/linux/iphone/bin/clang ]; then
+            curl -sL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJvf - -C /tmp/theos/toolchain/
+          fi
           ls /tmp/theos/toolchain/linux/iphone/bin/ 2>/dev/null | head
 
       - name: Install iOS SDKs
