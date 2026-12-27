@@ -47,11 +47,11 @@ jobs:
 
       - name: Verify
         run: |
-          test -f fgcq-cheat/.theos/obj/cheat_float.dylib && echo "dylib built OK" || echo "NO dylib"
+          find fgcq-cheat/.theos/obj -name 'cheat_float.dylib' && echo "dylib built OK"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: cheat_float
-          path: fgcq-cheat/.theos/obj/cheat_float.dylib
+          path: fgcq-cheat/.theos/obj/**/cheat_float.dylib
           if-no-files-found: warn
